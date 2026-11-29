@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log in</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="page page--form">
+
+  <main class="content content--narrow">
+    <header class="page-header">
+      <h1 class="page-title">Log in</h1>
+    </header>
+
+    <% if (error) { %>
+
+      <p class="alert alert--error"><%= error %></p>
+
+    <% } %>
+
+    <form class="form-card" action="/log-in" method="POST">
+
+      <div class="form-field">
+        <label class="form-label" for="username">Username</label>
+
+        <input
+          class="form-input"
+          type="email"
+          id="username"
+          name="username"
+          value="<%= username %>"
+          required
+        >
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="password">Password</label>
+
+        <input
+          class="form-input"
+          type="password"
+          id="password"
+          name="password"
+          required
+        >
+      </div>
+
+      <button class="button" type="submit">Log in</button>
+
+    </form>
+  </main>
+
+</body>
+</html>

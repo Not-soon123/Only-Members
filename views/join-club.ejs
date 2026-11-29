@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Join the Club</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="page page--form">
+  <main class="content content--narrow">
+    <header class="page-header">
+      <h1 class="page-title">Join the Club</h1>
+    </header>
+
+    <form class="form-card" action="/join-club" method="POST">
+
+      <div class="form-field">
+        <label class="form-label" for="passcode">Membership passcode</label>
+
+        <input
+          class="form-input"
+          type="password"
+          id="passcode"
+          name="passcode"
+          required
+        >
+      </div>
+
+      <button class="button" type="submit">Become a member</button>
+
+    </form>
+  </main>
+</body>
+</html>

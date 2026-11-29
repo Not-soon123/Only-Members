@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Message</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="page page--form">
+
+  <main class="content content--narrow">
+    <header class="page-header">
+      <h1 class="page-title">Create a Message</h1>
+    </header>
+    <% if (error) { %>
+
+      <p class="alert alert--error"><%= error %></p>
+
+    <% } %>
+
+    <form class="form-card" action="/create-message" method="POST">
+
+      <div class="form-field">
+        <label class="form-label" for="title">Title</label>
+        <input
+          class="form-input"
+          type="text"
+          id="title"
+          name="title"
+          required
+        >
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="text">Message</label>
+        <textarea
+          class="form-input form-textarea"
+          id="text"
+          name="text"
+          required
+        ></textarea>
+      </div>
+
+      <button class="button" type="submit">Post Message</button>
+
+    </form>
+  </main>
+
+</body>
+</html>

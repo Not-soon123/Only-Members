@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Messages</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="page page--messages">
+
+  <header class="page-header">
+    <h1 class="page-title">Messages</h1>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+
+    <a class="nav-link nav-link--active" href="/messages">Messages</a>
+
+    <% if (isLoggedIn) { %>
+
+      <a class="nav-link" href="/create-message">Create Message</a>
+
+      <% if (!isMember) { %>
+        <a class="nav-link" href="/join-club">Join the Club</a>
+      <% } %>
+
+      <form class="nav-form" action="/log-out" method="POST">
+        <button class="button button--quiet" type="submit">Log out</button>
+      </form>
+
+    <% } %>
+
+  </nav>
+
+  <main class="content">
+    <% if (messages.length === 0) { %>
+      <p class="empty-state">There are no messages yet.</p>
+    <% } %>
+
+    <section class="message-list" aria-label="Message board">
+      <% messages.forEach(message => { %>
+
+        <article class="message-card">
+
+          <h2 class="message-title"><%= message.title %></h2>
+
+          <p class="message-text"><%= message.text %></p>
+
+          <% if (isMember) { %>
+            <div class="message-meta">
+              <p>
+                Written by:
+                <%= message.first_name %>
+                <%= message.last_name %>
+              </p>
+
+              <p>Posted: <%= message.formattedDate %></p>
+            </div>
+          <% } else { %>
+            <p class="member-notice">
+              Become a member to see the author and date.
+            </p>
+          <% } %>
+
+          <% if (isAdmin) { %>
+            <form class="message-actions" action="/messages/<%= message.id %>/delete" method="POST">
+              <button class="button button--danger" type="submit">Delete</button>
+            </form>
+          <% } %>
+
+        </article>
+      <% }); %>
+    </section>
+  </main>
+
+</body>
+</html>
