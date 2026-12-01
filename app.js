@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const { Pool } = require("pg");
 const bcrypt = require("bcrypt");
@@ -5,7 +7,13 @@ const session = require("express-session");
 
 const app = express();
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3002);
+const SESSION_SECRET = process.env.SESSION_SECRET;
+const CLUB_PASSCODE = process.env.CLUB_PASSCODE;
+
+if (!SESSION_SECRET || !CLUB_PASSCODE) {
+  throw new Error("SESSION_SECRET and CLUB_PASSCODE must be set in the environment.");
+}
 
 //==============================
 //  FormatedDate
@@ -19,11 +27,11 @@ function formatDate(date) {
 // ==========================
 
 const pool = new Pool({
-  user: "postgres",
-  host: "localhost",
-  database: "members_only",
-  password: "Munasuna123",
-  port: 5432,
+  user: process.env.DB_USER || "postgres",
+  host: process.env.DB_HOST || "localhost",
+  database: process.env.DB_NAME || "members_only",
+  password: process.env.DB_PASSWORD,
+  port: Number(process.env.DB_PORT || 5432),
 });
 
 // ==========================
@@ -38,7 +46,7 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use(
   session({
-  secret: "your-secret-key",
+  secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false
 })
@@ -329,7 +337,7 @@ app.get("/join-club", requireLogin, (req, res) => {
 app.post("/join-club", requireLogin, async (req, res) => {
   const passcode = req.body.passcode;
 
-  if (passcode !== "secret123") {
+  if (passcode !== CLUB_PASSCODE) {
     return res.send("Incorrect passcode.");
   }
 

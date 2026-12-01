@@ -66,20 +66,20 @@ The app expects these table and column names.
    npm install
    ```
 
-3. Check the PostgreSQL connection settings in `app.js`. They must match your local PostgreSQL username, password, and database.
+3. Copy `.env.example` to `.env` if you do not already have a local `.env` file. Set `DB_USER`, `DB_PASSWORD`, and `DB_NAME` to match your PostgreSQL setup. Use a private random value for `SESSION_SECRET` and a private `CLUB_PASSCODE`.
 4. Start the app:
 
    ```sh
    node app.js
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+5. Open [http://localhost:3002](http://localhost:3002) in your browser. The port can be changed with `PORT` in `.env`.
 
 ## Important limitations
 
 - This is a learning project, not a finished production website.
-- The database connection details and club passcode are currently written directly in `app.js`. Do not publish real passwords or secrets. A future improvement is to load them from environment variables.
-- The session secret is also set in `app.js` and should be replaced with a private environment variable before deployment.
+- Keep `.env` private and out of Git. The repository ignores local environment files; use `.env.example` as the safe configuration template.
+- Set a unique, strong `SESSION_SECRET` and `CLUB_PASSCODE` before deployment. Rotate any credentials that were previously committed to source control.
 - Sessions use the default in-memory store. Sessions may be lost when the server restarts, and this store is not suitable for a public production app.
 - There is no email verification, password reset, account profile editing, or rate limiting.
 - The app has no configured automated tests yet. The `npm test` command is only a placeholder.
