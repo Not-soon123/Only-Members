@@ -340,21 +340,42 @@ app.post("/log-in", async (req, res) => {
 //==========================
 
 app.get("/join-club", requireLogin, (req, res) => {
-  res.render("join-club");
+  res.render("join-club", {
+    error: null
+  });
 });
 
 //===============================
 //Post Request for the join-club
 //===============================
 
-app.post("/join-club", requireLogin, async (req, res) => {
-  const passcode = req.body.passcode;
 
-  if (passcode !== CLUB_PASSCODE) {
-    return res.send("Incorrect passcode.");
-  }
+app.post("/join-club", requireLogin, async (req, res) => {
+  const passcode = (req.body.passcode || "").trim();
 
   try {
+    // Check whether the user is already a member
+    const userResult = await pool.query(
+      "SELECT is_member FROM users WHERE id = $1",
+      [req.session.userId]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.redirect("/log-in");
+    }
+
+    if (userResult.rows[0].is_member) {
+      return res.redirect("/messages");
+    }
+
+    // Check whether the passcode is correct
+    if (passcode !== CLUB_PASSCODE) {
+      return res.render("join-club", {
+        error: "Incorrect passcode. Please try again."
+      });
+    }
+
+    // Make the user a member
     await pool.query(
       "UPDATE users SET is_member = TRUE WHERE id = $1",
       [req.session.userId]
@@ -365,9 +386,12 @@ app.post("/join-club", requireLogin, async (req, res) => {
   } catch (error) {
     console.error(error);
 
-    res.send("Something went wrong while joining the club.");
+    res.render("join-club", {
+      error: "Something went wrong. Please try again."
+    });
   }
 });
+
 
 //====================
 //   MessageForm

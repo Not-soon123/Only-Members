@@ -1,34 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <!-- Basic page information -->
   <meta charset="UTF-8">
-  <title>Join the Club</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Join the Club | Members Only</title>
+
+  <!-- Main application stylesheet -->
   <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body class="page page--form">
+
+  <!-- ==========================================
+       MAIN NAVIGATION
+       Allows users to navigate through the website.
+       ========================================== -->
+
+  <nav class="site-nav">
+
+    <!-- Link to the messages page -->
+    <a href="/messages" class="nav-link">
+      Messages
+    </a>
+
+    <!-- Link to create a new message -->
+    <a href="/create-message" class="nav-link">
+      Create Message
+    </a>
+
+    <!-- Current page -->
+    <a href="/join-club" class="nav-link nav-link--active">
+      Join Club
+    </a>
+
+    <!-- Logout form -->
+    <form action="/log-out" method="POST" class="nav-form">
+      <button type="submit" class="button button--quiet">
+        Log Out
+      </button>
+    </form>
+
+  </nav>
+
+
+  <!-- ==========================================
+       MAIN CONTENT
+       Contains the Join Club form and instructions.
+       ========================================== -->
+
   <main class="content content--narrow">
-    <header class="page-header">
-      <h1 class="page-title">Join the Club</h1>
-    </header>
 
-    <form class="form-card" action="/join-club" method="POST">
+    <!-- Join Club card -->
+    <section class="join-club-container">
 
-      <div class="form-field">
-        <label class="form-label" for="passcode">Membership passcode</label>
+      <!-- Page heading -->
+      <header class="page-header">
 
+        <h1 class="page-title">
+          Join the Club
+        </h1>
+
+        <!-- Explain the benefits of membership -->
+        <p class="join-club-description">
+          Become a member of our exclusive community.
+          Enter your club passcode to see who is behind
+          each message.
+        </p>
+
+      </header>
+
+
+      <!-- ==========================================
+           ERROR MESSAGE
+           Displayed when the user enters an incorrect
+           passcode or something goes wrong.
+           ========================================== -->
+
+      <% if (typeof error !== "undefined" && error) { %>
+
+        <p class="error-message" role="alert">
+          <%= error %>
+        </p>
+
+      <% } %>
+
+
+      <!-- ==========================================
+           JOIN CLUB FORM
+           Sends the passcode to the Express server.
+           ========================================== -->
+
+      <form
+        action="/join-club"
+        method="POST"
+        class="join-club-form"
+      >
+
+        <!-- Passcode label -->
+        <label for="passcode">
+          Club Passcode
+        </label>
+
+        <!-- Passcode input -->
         <input
-          class="form-input"
           type="password"
           id="passcode"
           name="passcode"
+          placeholder="Enter your club passcode"
+          autocomplete="off"
           required
         >
-      </div>
 
-      <button class="button" type="submit">Become a member</button>
+        <!-- Submit button -->
+        <button type="submit" class="button">
+          Join the Club
+        </button>
 
-    </form>
+      </form>
+
+    </section>
+
   </main>
+
 </body>
 </html>
