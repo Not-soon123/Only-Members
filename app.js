@@ -46,10 +46,17 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use(
   session({
-  secret: SESSION_SECRET,
-  resave: false,
-  saveUninitialized: false
-})
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60 * 24
+    }
+  })
 );
 
 // ==========================
@@ -58,7 +65,7 @@ app.use(
 
 function requireLogin(req, res, next) {
   if (!req.session.userId) {
-    return res.send("You must be logged in.");
+    return res.redirect("/log-in");
   }
 
   next();
@@ -70,7 +77,7 @@ function requireLogin(req, res, next) {
 
 async function requireMember(req, res, next) {
   if (!req.session.userId) {
-    return res.send("You must be logged in.");
+    return res.redirect("/log-in");
   }
 
   try {
@@ -82,7 +89,7 @@ async function requireMember(req, res, next) {
     const user = result.rows[0];
 
     if (!user || !user.is_member) {
-      return res.send("You must be a member.");
+      return res.redirect("/join-club");
     }
 
     next();
@@ -99,7 +106,7 @@ async function requireMember(req, res, next) {
 //========================
 async function requireAdmin(req, res, next) {
   if (!req.session.userId) {
-    return res.send("You must be logged in.");
+    return res.redirect("/log-in");
   }
 
   try {
@@ -111,7 +118,7 @@ async function requireAdmin(req, res, next) {
     const user = result.rows[0];
 
     if (!user || !user.is_admin) {
-      return res.send("You must be an admin.");
+      return res.status(403).send("You must be an admin.");
     }
 
     next();
@@ -123,9 +130,9 @@ async function requireAdmin(req, res, next) {
   }
 }
 
-//=======================
-//
-//=======================
+// ==========================
+// Home page
+// ==========================
 app.get("/", async (req, res) => {
   let isLoggedIn = false;
   let isMember = false;
@@ -155,12 +162,8 @@ app.get("/", async (req, res) => {
     firstName
   });
 });
-// ==========================
-// Home page
-// ==========================
-app.get("/", (req, res) => {
-  res.send("Members Only");
-});
+
+
 
 // ==========================
 // Sign-up page
@@ -239,8 +242,18 @@ app.post("/sign-up", async (req, res) => {
        VALUES ($1, $2, $3, $4)`,
       [firstName, lastName, username, hashedPassword]
     );
+    
+    const result = await pool.query(
+      "SELECT * FROM users WHERE username = $1",
+      [username]
+    );
 
-    res.redirect("/log-in");
+    const user = result.rows[0];
+
+      
+    req.session.userId = user.id;
+
+    res.redirect("/messages");
 
   } catch (error) {
 
